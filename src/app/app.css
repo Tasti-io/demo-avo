@@ -1,0 +1,158 @@
+/* This demo's own shapes. Transform and opacity only in motion; reduced motion respected. */
+
+/* A quiet card inside the floating tool card. */
+.surface {
+  background: var(--surface);
+  border-radius: var(--radius-card);
+  box-shadow: 0 0 0 1px var(--line);
+}
+
+/* The empty chat. */
+.empty {
+  background:
+    radial-gradient(380px 160px at 50% 0%, color-mix(in srgb, var(--accent) 8%, transparent), transparent 70%),
+    var(--surface-2);
+}
+
+/* The visitor's words, on the right, as in Desk's Avo chat. */
+.bubble {
+  background: var(--fg);
+  color: var(--bg);
+}
+
+/* The composer: a pill, as in Desk's Avo chat. */
+.composer {
+  background: var(--surface);
+  box-shadow:
+    0 0 0 1px var(--line),
+    0 12px 30px -20px rgba(18, 22, 21, 0.35);
+  transition: box-shadow 0.2s;
+}
+.composer:focus-within {
+  box-shadow:
+    0 0 0 1.5px var(--accent),
+    0 12px 30px -18px color-mix(in srgb, var(--accent) 50%, transparent);
+}
+.composer textarea:focus-visible {
+  outline: none;
+}
+.send {
+  background: var(--fg);
+  color: var(--bg);
+}
+.send:not(:disabled):hover {
+  transform: translateY(-1px);
+}
+.suggestion {
+  background: var(--surface);
+  color: var(--muted);
+  box-shadow: 0 0 0 1px var(--line);
+  transition:
+    color 0.2s,
+    box-shadow 0.2s;
+}
+.suggestion:hover {
+  color: var(--fg);
+  box-shadow: 0 0 0 1px var(--accent);
+}
+.break-link:hover {
+  color: var(--crit);
+}
+
+/*
+ * The mock surfaces. They stand for other people's pages (the venue's site, a feed, a
+ * business profile), so they keep their own light palette in both themes, the way a
+ * screenshot of a page would. Only the frame around them follows the theme.
+ */
+.mock-site,
+.mock-feed,
+.mock-profile {
+  background: #fff;
+  color: #1b1a18;
+  box-shadow: 0 0 0 1px #e6e3dc;
+}
+.mock-site {
+  background: #f3f1ec;
+}
+.mock-bar {
+  background: #fff;
+  border-bottom: 1px solid #e6e3dc;
+}
+.mock-light {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--muted) 35%, transparent);
+  flex: none;
+}
+.mock-url {
+  background: #f3f1ec;
+  color: #6b665e;
+}
+.mock-banner {
+  background: #0f8a7a;
+  color: #fff;
+}
+.mock-serif {
+  font-family: Georgia, "Times New Roman", serif;
+  letter-spacing: -0.01em;
+}
+.mock-muted {
+  color: #6b665e;
+}
+.mock-ink {
+  color: #1b1a18;
+}
+.mock-avatar {
+  background: #1b1a18;
+  color: #f3f1ec;
+  font-family: Georgia, serif;
+}
+.mock-post {
+  background:
+    radial-gradient(120% 90% at 20% 10%, #fbf6ea, transparent 60%),
+    radial-gradient(90% 80% at 90% 100%, #e8dcc4, transparent 70%), #f2ead9;
+  color: #2a241b;
+}
+.mock-update {
+  background: #f6f5f2;
+}
+.mock-cta {
+  background: #e6f2f0;
+  color: #0b6b5f;
+}
+:root[data-theme="dark"] .mock-site,
+:root[data-theme="dark"] .mock-feed,
+:root[data-theme="dark"] .mock-profile {
+  box-shadow: none;
+}
+
+/* The venue page in its browser frame. */
+.venue-frame {
+  display: block;
+  width: 100%;
+  height: 560px;
+  border: 0;
+  background: #f3f1ec;
+}
+@media (max-width: 1023px) {
+  .venue-frame {
+    height: 440px;
+  }
+}
+
+/* The pipeline in "How it works": numbered steps joined by a line. */
+.pipe-step {
+  position: relative;
+}
+@media (min-width: 1024px) {
+  .pipe-step:not(:last-child)::after {
+    content: "";
+    position: absolute;
+    top: 19px;
+    left: calc(100% - 6px);
+    width: calc(var(--gap, 16px) + 12px);
+    height: 1px;
+    background: linear-gradient(90deg, var(--line), var(--accent), var(--line));
+  }
+}
