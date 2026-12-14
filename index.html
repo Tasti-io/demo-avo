@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>Avo · a working demo by Tasti.io</title>
+    <meta
+      name="description"
+      content="Say it once. Avo drafts the announcement for the website, Instagram and Google, publishes only what you approve, and checks the live page before it reports anything as done."
+    />
+    <link rel="canonical" href="https://avo.tasti.io/" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <meta name="theme-color" content="#f6f7f7" />
+    <meta name="color-scheme" content="light dark" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Tasti.io demos" />
+    <meta property="og:url" content="https://avo.tasti.io/" />
+    <meta property="og:title" content="Avo · a working demo by Tasti.io" />
+    <meta
+      property="og:description"
+      content="One sentence in, three channels out. The model drafts; code publishes and checks the live page before anything is called done."
+    />
+    <meta property="og:image" content="https://avo.tasti.io/og.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Avo · a working demo by Tasti.io" />
+    <meta name="twitter:description" content="Say it once. Avo drafts it for three channels and checks the live page before it reports." />
+    <meta name="twitter:image" content="https://avo.tasti.io/og.png" />
+
+    <script>
+      // Theme before first paint, so dark visitors never see a white flash.
+      (() => {
+        let t = null;
+        try {
+          t = localStorage.getItem("tasti-theme");
+        } catch {}
+        if (t !== "light" && t !== "dark") t = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+        document.documentElement.dataset.theme = t;
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <noscript>
+      <p style="padding: 24px; font-family: system-ui">
+        Avo needs JavaScript to send your sentence and show the drafts. The venue page it publishes to works without it: <a href="/venue">/venue</a>.
+      </p>
+    </noscript>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

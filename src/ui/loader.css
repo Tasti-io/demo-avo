@@ -1,0 +1,118 @@
+/*
+ * Avo's motion, as in Tasti Desk (globals.css): the Tasti loader orbit, the thinking
+ * shimmer, the soft fade for what arrives, and the mark's calm entrance.
+ * Transform and opacity only. Reduced motion: still mark, no shimmer.
+ */
+
+/* The loader: one lap = --tl-lap, ease-in-out, so the dot is slow leaving and entering the
+   bite and fast across the bottom. Rotations and scales are about the ring's centre, (0, 0). */
+.tl {
+  --tl-lap: 1.8s;
+  --tl-ease: cubic-bezier(0.65, 0, 0.35, 1);
+}
+.tl .tl-orbit,
+.tl .tl-ring {
+  transform-box: view-box;
+  transform-origin: 0 0;
+  will-change: transform;
+}
+.tl .tl-orbit {
+  animation: tl-orbit var(--tl-lap) var(--tl-ease) infinite;
+}
+.tl .tl-ring {
+  animation: tl-breathe var(--tl-lap) ease-in-out infinite;
+}
+@keyframes tl-orbit {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+@keyframes tl-breathe {
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  50% {
+    transform: scale(1.03);
+    opacity: 0.84;
+  }
+}
+@keyframes tl-in {
+  from {
+    opacity: 0;
+    transform: scale(0.92);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.tl-in {
+  animation: tl-in 360ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+/* Avo's thinking line and what arrives after it. */
+@keyframes avo-fade {
+  from {
+    opacity: 0;
+    transform: translateY(3px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.avo-fade {
+  animation: avo-fade 220ms ease-out both;
+  animation-delay: var(--d, 0ms);
+}
+
+/* The mark's entrance (the empty chat): the ring settles in, then the dot drops into the bite. */
+.tm-enter .tm-ring {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: tm-ring 620ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+.tm-enter .tm-dot {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: tm-dot 560ms cubic-bezier(0.3, 1.5, 0.45, 1) 280ms both;
+}
+@keyframes tm-ring {
+  from {
+    opacity: 0;
+    transform: scale(0.9) rotate(-12deg);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes tm-dot {
+  from {
+    opacity: 0;
+    transform: translate(-60%, 60%) scale(0.3);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tl .tl-orbit,
+  .tl .tl-ring {
+    animation: none !important;
+  }
+  .tl .tl-ghost {
+    opacity: 0;
+  }
+  .shimmer {
+    color: var(--fg);
+    background: none;
+  }
+}
